@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>She Can Foundation</title>
+
+  <style>
+  /* Theme tokens live on body so toggle updates everything (including background). */
+    body {
+      --bg: #f8f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f3eef1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #d63d56;
+      --accent-2: #7c6cf0;
+      --btn-text: #ffffff;
+      --border: rgba(30, 41, 59, 0.10);
+      --shadow: 0 12px 32px rgba(30, 41, 59, 0.08);
+      --ring: 0 0 0 4px rgba(214, 61, 86, 0.25);
+      --glow-1: rgba(214, 61, 86, 0.14);
+      --glow-2: rgba(124, 108, 240, 0.12);
+      --header-bg: rgba(248, 246, 248, 0.88);
+      --toggle-track: #e2e8f0;
+      --toggle-knob: #ffffff;
+      --cta-shadow: rgba(214, 61, 86, 0.28);
+    }
+
+    body:has(#theme-toggle:checked) {
+      --bg: #0f1419;
+      --surface: #1a222d;
+      --surface-soft: #232d3b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #ff6b84;
+      --accent-2: #9aa8ff;
+      --btn-text: #0f1419;
+      --border: rgba(241, 245, 249, 0.12);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      --ring: 0 0 0 4px rgba(255, 107, 132, 0.28);
+      --glow-1: rgba(255, 107, 132, 0.16);
+      --glow-2: rgba(154, 168, 255, 0.14);
+      --header-bg: rgba(15, 20, 25, 0.90);
+      --toggle-track: #2d3a4d;
+      --toggle-knob: #ff6b84;
+      --cta-shadow: rgba(255, 107, 132, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background:
+        radial-gradient(900px 480px at 8% -8%, var(--glow-1), transparent 62%),
+        radial-gradient(900px 520px at 92% 0%, var(--glow-2), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, .toggle-label:focus-visible {
+      outline: none;
+      box-shadow: var(--ring);
+      border-radius: 10px;
+    }
+
+    /* Layout */
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+      min-width: 220px;
+    }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center;
+      color: #fff; font-weight: 800; letter-spacing: .6px;
+      box-shadow: 0 8px 20px var(--cta-shadow);
+    }
+    .brand h1 { font-size: 1.05rem; margin: 0; letter-spacing: .2px; }
+    .brand small { display: block; margin-top: -2px; color: var(--muted); font-size: .82rem; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background .15s ease, color .15s ease;
+    }
+    .nav-links a:hover { background: var(--surface-soft); color: var(--text); }
+
+    /* Theme toggle */
+    #theme-toggle { display: none; }
+    .toggle-label {
+      cursor: pointer; user-select: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .95rem; color: var(--muted);
+      padding: 8px 12px; border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: transform .12s ease, background .12s ease, border-color .25s ease;
+      white-space: nowrap;
+    }
+    .toggle-label:hover { transform: translateY(-1px); }
+    .toggle-label .dot {
+      width: 36px; height: 20px; border-radius: 999px;
+      background: var(--toggle-track);
+      border: 1px solid var(--border);
+      position: relative;
+      flex: 0 0 auto;
+      transition: background 0.25s ease;
+    }
+    .toggle-label .dot::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 3px;
+      width: 14px; height: 14px; border-radius: 999px;
+      background: var(--toggle-knob);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transform: translateY(-50%);
+      transition: left 0.22s ease, background 0.25s ease;
+    }
+    body:has(#theme-toggle:checked) .toggle-label .dot::after { left: 18px; }
+    body:has(#theme-toggle:checked) .toggle-label { color: var(--text); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid; gap: 28px; align-items: center;
+      grid-template-columns: 1.12fr .88fr;
+      padding: 56px 0 44px;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 34px 0 26px; }
+      .nav-links { display: none; }
+    }
+    .hero h2 {
+      font-size: clamp(1.8rem, 2.9vw + 1rem, 3rem);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { margin: 0 0 20px; color: var(--muted); font-size: 1.07rem; }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: var(--btn-text);
+      padding: 12px 16px; border-radius: 14px;
+      text-decoration: none;
+      font-weight: 650;
+      letter-spacing: .2px;
+      box-shadow: 0 10px 24px var(--cta-shadow);
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease, background .25s ease;
+    }
+    .cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .cta:active { transform: translateY(0); }
+    .cta.secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .cta.secondary:hover { background: var(--surface); filter: none; }
+
+    .hero-img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .img-caption { margin: 10px 6px 0; font-size: .92rem; color: var(--muted); }
+
+    /* About section */
+    section.about { padding: 12px 0 62px; }
+    section.about h3 { font-size: 1.5rem; margin: 0 0 10px; letter-spacing: -0.01em; }
+    .about p { margin: 0 0 16px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .pill-row li {
+      font-size: .93rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      font-size: .95rem;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden checkbox powers CSS-only dark mode -->
+  <input type="checkbox" id="theme-toggle" aria-label="Toggle dark mode">
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="logo" aria-hidden="true">SC</span>
+        <span>
+          <h1>She Can Foundation</h1>
+          <small>Empowering girls through education and skills</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <label class="toggle-label" for="theme-toggle" title="Toggle dark mode" role="button" tabindex="0">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="toggle-text">Dark mode</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero: heading, text, one button, one image -->
+    <section class="hero">
+      <div>
+        <h2>Unlock potential. Create opportunities.</h2>
+        <p>
+          We are a community-driven NGO supporting girls and young women
+          with mentorship, digital literacy, and career readiness programs.
+          Together, we build confidence, skills, and brighter futures.
+        </p>
+        <div class="cta-row">
+          <a class="cta" href="#about">Learn more</a>
+          <a class="cta secondary" href="#programs">View programs</a>
+        </div>
+      </div>
+
+      <figure class="card">
+        <img class="hero-img"
+             src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80"
+             alt="Students collaborating in a workshop">
+        <figcaption class="img-caption">Hands-on learning workshops and mentorship.</figcaption>
+      </figure>
+    </section>
+
+    <!-- About section -->
+    <section id="about" class="about card">
+      <h3>About She Can Foundation</h3>
+      <p>
+        She Can Foundation is a non-profit focused on inclusive education,
+        technology access, and life-skills training. Our initiatives include
+        after-school coding clubs, scholarship support, and mentor networks
+        that connect learners with industry professionals. We operate with
+        transparency and community partnerships to make impact measurable and sustainable.
+      </p>
+      <ul class="pill-row" aria-label="Focus areas">
+        <li>Mentorship</li>
+        <li>Digital literacy</li>
+        <li>Scholarships</li>
+        <li>Career readiness</li>
+        <li>Community partnerships</li>
+      </ul>
+    </section>
+
+    <section id="programs" class="about card" style="margin-top: 16px;">
+      <h3>Programs</h3>
+      <p>
+        We run workshops, mentorship circles, and job-readiness sessions designed to help learners build practical skills and confidence.
+      </p>
+      <ul class="pill-row" aria-label="Program highlights">
+        <li>Coding clubs</li>
+        <li>Resume & interview prep</li>
+        <li>Leadership sessions</li>
+        <li>Volunteer-led mentorship</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      © <span id="y">2026</span> She Can Foundation ·
+      <a href="#about">About</a> ·
+      <a href="mailto:contact@shecan.org">contact@shecan.org</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = String(new Date().getFullYear());
+
+    const toggle = document.getElementById("theme-toggle");
+    const toggleText = document.querySelector(".toggle-text");
+    const syncToggleLabel = () => {
+      if (toggleText) toggleText.textContent = toggle.checked ? "Light mode" : "Dark mode";
+    };
+    toggle.addEventListener("change", syncToggleLabel);
+    syncToggleLabel();
+  </script>
+</body>
+</html>
